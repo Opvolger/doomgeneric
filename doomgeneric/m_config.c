@@ -1608,7 +1608,7 @@ static const int scantokey[128] =
 
 static void SaveDefaultCollection(default_collection_t *collection)
 {
-#if ORIGCODE
+#if ORIGCODE || defined(RISCVDOS)
     default_t *defaults;
     int i, v;
     FILE *f;
@@ -1770,7 +1770,7 @@ static void SetVariable(default_t *def, char *value)
 
 static void LoadDefaultCollection(default_collection_t *collection)
 {
-#if ORIGCODE
+#if ORIGCODE || defined(RISCVDOS)
     FILE *f;
     default_t *def;
     char defname[80];
@@ -2045,6 +2045,9 @@ static char *GetDefaultConfigDir(void)
     char *result = (char *)malloc(2);
     result[0] = '.';
     result[1] = '\0';
+#ifdef RISCVDOS
+    result[0] = '\0'; // the current directory; ".savegame" is not a DOS name
+#endif
 
     return result;
 }

@@ -1,0 +1,7 @@
+Music for the RISC-V DOS version: an emulated OPL2 (AdLib) chip.
+
+From Chocolate Doom 2.2.1 (https://github.com/chocolate-doom/chocolate-doom), without changes:
+    opl/dbopl.c dbopl.h opl.h opl_queue.c opl_queue.h, src/midifile.c midifile.h i_oplmusic.c
+New: opl_riscvdos.c (instead of opl.c and opl_sdl.c), opl_compat.h (included before every file).
+
+GPL-2.0-or-later, as Doom Generic.
