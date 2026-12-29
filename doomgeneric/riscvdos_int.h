@@ -45,6 +45,21 @@ static inline void bios_put_cell(int c, int attr) { dos_int(0x10, 0x0900 | c, at
 #define KEY_RELEASED 0x200
 static inline unsigned bios_key_event(void) { return dos_int(0x16, 0xf000, 0, 0, 0) & 0x3ff; }
 
+// ---- INT 33h: mouse ----
+
+// Movement since the last call (y: down is positive); returns the buttons: 1 left, 2 right, 4 middle
+static inline int bios_mouse(int *dx, int *dy)
+{
+    struct dosregs r = { .ax = 0x0b };
+
+    int_call(0x33, &r);
+    *dx = (int16_t)r.cx;
+    *dy = (int16_t)r.dx;
+    r = (struct dosregs){ .ax = 3 };
+    int_call(0x33, &r);
+    return r.bx & 7;
+}
+
 // ---- time ----
 
 static inline uint64_t bios_microseconds(void) { return dos_int(0x1a, 0xf000, 0, 0, 0); }

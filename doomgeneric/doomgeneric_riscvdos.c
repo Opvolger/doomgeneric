@@ -155,6 +155,25 @@ static unsigned char TranslateScanCode(unsigned event)
     return scan_to_doom[code];
 }
 
+// As I_ReadMouse of the original: once per I_StartTic
+static void ReadMouse(void)
+{
+    static int old_buttons;
+    int dx, dy, buttons = bios_mouse(&dx, &dy);
+    event_t event;
+
+    if (dx || dy || buttons != old_buttons)
+    {
+        old_buttons = buttons;
+        memset(&event, 0, sizeof(event));
+        event.type = ev_mouse;
+        event.data1 = buttons;
+        event.data2 = dx * 4;
+        event.data3 = -dy * 4;
+        D_PostEvent(&event);
+    }
+}
+
 int DG_GetKey(int *pressed, unsigned char *key)
 {
     // Which keys are down, by scan code (index 128 and up: extended)
@@ -181,6 +200,7 @@ int DG_GetKey(int *pressed, unsigned char *key)
         *state = *pressed;
         return 1;
     }
+    ReadMouse();        // the keys are done
     return 0;
 }
 
